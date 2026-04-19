@@ -87,7 +87,7 @@ Se mantuvo una regla base de severidad baja para cada autenticación fallida y s
 
 ## Validación final
 
-La validación del laboratorio se realizó en dos etapas:
+La validación del laboratorio se realizó en dos etapas principales:
 
 ### 1. Validación con `wazuh-logtest`
 Se confirmó que los decoders interpretaban correctamente los eventos personalizados y que las reglas generaban las alertas esperadas:
@@ -118,21 +118,41 @@ Estos ajustes permitieron estabilizar el flujo de detección y obtener alertas f
 - `rules/`: reglas personalizadas
 - `scripts/`: generación de logs de prueba
 - `docs/`: documentación técnica y mapeo MITRE
-- `evidence/`: evidencias del laboratorio y capturas de validación
+- `evidence/`: evidencias del laboratorio organizadas por configuración, validación con `wazuh-logtest` y validación en Wazuh Dashboard
 
 ## Evidencias
 
-Las evidencias del laboratorio se encuentran en la carpeta `evidence/`.
+Las evidencias del laboratorio se encuentran en la carpeta `evidence/` y fueron organizadas en tres grupos:
 
-En la versión actual del repositorio, las capturas publicadas se concentran en `evidence/before-tuning`, donde se documentan:
+### `01-config`
+Capturas de los componentes de configuración desarrollados para el laboratorio:
 
-- validación de reglas con `wazuh-logtest`
-- alertas generadas en Wazuh Dashboard
-- evidencias de las reglas:
-  - `100500` – Inicio de sesión fallido
-  - `100501` – Posible ataque de fuerza bruta
-  - `100510` – Creación de usuario local
-  - `100520` – Ejecución con privilegios elevados
+- reglas personalizadas en `local_rules.xml`
+- decoders personalizados en `local_decoder.xml`
+- script `generate_test_logs.sh` utilizado para generar eventos de prueba
+
+### `02-logtest`
+Capturas de validación realizadas con `wazuh-logtest`, donde se comprobó el flujo:
+
+**log -> decoder -> regla -> alerta**
+
+En esta sección se incluyen evidencias de las reglas:
+
+- `100500` – Inicio de sesión fallido
+- `100510` – Creación de usuario local
+- `100520` – Ejecución con privilegios elevados
+- `100501` – Posible ataque de fuerza bruta por correlación
+
+### `03-dashboard`
+Capturas de validación en **Wazuh Dashboard / Threat Hunting**, donde se confirmó la visualización real de alertas generadas por el agente Ubuntu.
+
+Esta sección incluye evidencias de:
+
+- `100500` – Inicio de sesión fallido
+- `100501` – Posible ataque de fuerza bruta
+- `100510` – Creación de usuario local
+- `100520` – Ejecución con privilegios elevados
+- vista resumen de correlación entre eventos `100500` y `100501`
 
 ## Aprendizajes obtenidos
 
