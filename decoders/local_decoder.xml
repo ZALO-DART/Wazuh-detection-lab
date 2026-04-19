@@ -1,0 +1,29 @@
+<decoder name="labapp-auth">
+  <program_name>^labapp-auth$</program_name>
+</decoder>
+
+<decoder name="labapp-auth-fields">
+  <parent>labapp-auth</parent>
+  <regex>user=(\S+) srcip=(\S+) result=(\S+)</regex>
+  <order>user,srcip,result</order>
+</decoder>
+
+<decoder name="labapp-user">
+  <program_name>^labapp-user$</program_name>
+</decoder>
+
+<decoder name="labapp-user-fields">
+  <parent>labapp-user</parent>
+  <regex>actor=(\S+) action=(\S+) target=(\S+)</regex>
+  <order>actor,action,target</order>
+</decoder>
+
+<decoder name="labapp-priv">
+  <program_name>^labapp-priv$</program_name>
+</decoder>
+
+<decoder name="labapp-priv-fields">
+  <parent>labapp-priv</parent>
+  <regex>user=(\S+) action=(\S+) result=(\S+)</regex>
+  <order>user,action,result</order>
+</decoder>

@@ -1,0 +1,44 @@
+<group name="local,lab_wazuh_detection,">
+
+  <rule id="100500" level="3">
+    <decoded_as>labapp-auth</decoded_as>
+    <field name="result">fail</field>
+    <description>Lab - Intento de inicio de sesión fallido para el usuario $(dstuser) desde $(srcip)</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>authentication_failed,</group>
+  </rule>
+
+  <rule id="100501" level="10" frequency="5" timeframe="120">
+    <if_matched_sid>100500</if_matched_sid>
+    <same_srcip />
+    <description>Lab - Posible ataque de fuerza bruta desde $(srcip)</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>authentication_failures,</group>
+  </rule>
+
+  <rule id="100510" level="7">
+    <decoded_as>labapp-user</decoded_as>
+    <action>create</action>
+    <description>Lab - Creación de usuario local: $(target) por $(actor)</description>
+    <mitre>
+      <id>T1136.001</id>
+    </mitre>
+    <group>account_changed,</group>
+  </rule>
+
+  <rule id="100520" level="6">
+    <decoded_as>labapp-priv</decoded_as>
+    <action>sudo</action>
+    <field name="result">success</field>
+    <description>Lab - Ejecución exitosa con privilegios elevados por $(dstuser)</description>
+    <mitre>
+      <id>T1548</id>
+    </mitre>
+    <group>privilege_escalation,</group>
+  </rule>
+
+</group>
