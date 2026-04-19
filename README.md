@@ -118,14 +118,21 @@ Estos ajustes permitieron estabilizar el flujo de detección y obtener alertas f
 - `rules/`: reglas personalizadas
 - `scripts/`: generación de logs de prueba
 - `docs/`: documentación técnica y mapeo MITRE
-- `evidence/`: evidencias antes y después del tuning
+- `evidence/`: evidencias del laboratorio y capturas de validación
 
 ## Evidencias
 
-Las evidencias del laboratorio se organizan en:
+Las evidencias del laboratorio se encuentran en la carpeta `evidence/`.
 
-- `evidence/before-tuning`
-- `evidence/after-tuning`
+En la versión actual del repositorio, las capturas publicadas se concentran en `evidence/before-tuning`, donde se documentan:
+
+- validación de reglas con `wazuh-logtest`
+- alertas generadas en Wazuh Dashboard
+- evidencias de las reglas:
+  - `100500` – Inicio de sesión fallido
+  - `100501` – Posible ataque de fuerza bruta
+  - `100510` – Creación de usuario local
+  - `100520` – Ejecución con privilegios elevados
 
 ## Aprendizajes obtenidos
 
